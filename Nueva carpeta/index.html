@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postres Peruanos</title>
+  <style>
+    :root{
+      --bg-dark:#0e0e10;
+      --text:#f7f7f7;
+      --accent:#f6c445;
+      --accent-dark:#d9a92f;      
+      --muted:#bdbdbd;
+      --max:1100px;
+    }
+
+    /* Reset básico */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--text);
+      background:var(--bg-dark);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Contenedor */
+    .container{
+      width:100%;
+      max-width:var(--max);
+      margin:0 auto;
+      padding:0 1.25rem;
+    }
+
+    /* Barra de navegación */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0));
+      backdrop-filter:saturate(140%) blur(6px);
+    }
+    .nav__inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:1rem 0;
+    }
+    .brand{
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+    .menu{
+      display:flex;
+      gap:1rem;
+      font-weight:500;
+    }
+    .menu a{
+      padding:.5rem .75rem;
+      border-radius:.5rem;
+      transition:background .2s ease, color .2s ease;
+    }
+    .menu a:hover{
+      background:rgba(255,255,255,.08);
+      color:#fff;
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      min-height:70vh;
+      display:grid;
+      place-items:center;
+      padding:4rem 0 5rem;
+      isolation:isolate;
+    }
+
+    
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-20% -10%;
+      background:
+        radial-gradient(1200px 500px at 50% 70%, rgba(255,255,255,.08), transparent 60%),
+        radial-gradient(800px 300px at 30% 30%, rgba(255,255,255,.06), transparent 60%),
+        radial-gradient(900px 400px at 70% 20%, rgba(255,255,255,.05), transparent 60%),
+        linear-gradient(180deg, #000 0%, #111 40%, #0b0b0b 100%);
+      z-index:-2;
+      filter:contrast(105%) saturate(110%);
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(600px 200px at 50% 60%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(500px 180px at 40% 50%, rgba(255,255,255,.08), transparent 60%);
+      opacity:.6;
+      z-index:-1;
+      mix-blend-mode:screen;
+    }
+
+    /* Adornos “trigo” esquinas (geométricos) */
+    .decor--tl, .decor--br{
+      position:absolute;
+      width:180px; height:180px;
+      opacity:.25;
+      filter:blur(.3px);
+    }
+    .decor--tl{top:1rem; left:1rem;}
+    .decor--br{bottom:1rem; right:1rem;}
+    .decor{
+      width:100%; height:100%;
+      background:
+        conic-gradient(from 20deg at 50% 50%, #f6c445 0 10%, transparent 10% 100%),
+        conic-gradient(from 60deg at 50% 50%, #f6c445 0 10%, transparent 10% 100%),
+        conic-gradient(from 100deg at 50% 50%, #f6c445 0 10%, transparent 10% 100%);
+      mask:
+        radial-gradient(closest-side, #000 70%, transparent 71%);
+    }
+
+    /* Contenido del hero */
+    .hero__content{
+      text-align:center;
+      max-width:800px;
+      padding:0 1rem;
+    }
+    .eyebrow{
+      color:var(--muted);
+      font-weight:600;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.85rem;
+      margin-bottom:.5rem;
+    }
+    .title{
+      font-size:clamp(2rem, 6vw, 3.5rem);
+      font-weight:800;
+      margin:.25rem 0 .5rem;
+    }
+    .subtitle{
+      font-size:clamp(1rem, 2.5vw, 1.25rem);
+      color:#e9e9e9;
+      margin:0 0 1.75rem;
+    }
+
+    /* Botón principal */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.9rem 1.25rem;
+      border-radius:.75rem;
+      background:var(--accent);
+      color:#1a1a1a;
+      font-weight:700;
+      box-shadow:0 8px 20px rgba(246,196,69,.25);
+      transition:transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{
+      transform:translateY(-1px);
+      background:var(--accent-dark);
+      box-shadow:0 12px 28px rgba(246,196,69,.35);
+    }
+    .btn:active{
+      transform:translateY(0);
+      box-shadow:0 6px 16px rgba(246,196,69,.25);
+    }
+
+    /* Sección de apoyo (opcional) */
+    .support{
+      padding:2.5rem 0 3.5rem;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:1rem;
+    }
+    .card{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:.75rem;
+      padding:1rem;
+    }
+    .card h3{
+      margin:.25rem 0 .5rem;
+      font-size:1.05rem;
+    }
+    .card p{
+      margin:0;
+      color:#dcdcdc;
+      font-size:.95rem;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px){
+      .menu{gap:.5rem; font-size:.95rem}
+      .grid{grid-template-columns:1fr}
+      .decor--tl, .decor--br{width:120px; height:120px}
+    }
+    /* Botón */
+.nav-toggle {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 60vh;
+    padding: 3rem 0;
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+  }
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 1.25rem;
+    background: rgba(0,0,0,.95);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: .75rem;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    display: none;
+  }
+
+  .menu a {
+    padding: 1rem 1.25rem;
+  }
+
+  .menu.show {
+    display: flex;
+  }
+
+  .hero__content {
+    text-align: center;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Pantallas grandes */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1300px;
+  }
+
+  .title {
+    font-size: 4rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header class="nav">
+  <div class="container nav__inner">
+    <div class="brand">Dulce Perú</div>
+
+    <button class="nav-toggle" aria-label="Abrir menú">
+      ☰
+    </button>
+
+    <nav class="menu" aria-label="Principal">
+      <a href="buscar.html">Buscar</a>
+      <a href="recetas.html">Recetas</a>
+      <a href="contacto.html">Contáctanos</a>
+    </nav>
+  </div>
+</header>
+
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="decor--tl"><div class="decor" aria-hidden="true"></div></div>
+    <div class="decor--br"><div class="decor" aria-hidden="true"></div></div>
+
+    <div class="container hero__content">
+      <p class="eyebrow">Cocina tradicional</p>
+      <h1 id="hero-title" class="title">Aprende a cocinar postres peruanos</h1>
+      <p class="subtitle">Todos  los postres que puedas imaginar</p>
+      <a class="btn" href="recetas.html">Empieza a cocinar ahora</a>
+    </div>
+  </section>
+
+  <!-- Sección de apoyo -->
+  <section class="support">
+    <div class="container">
+      <div class="grid">
+        <article class="card">
+          <h3>Recetas paso a paso</h3>
+          <p>Guías claras para que cada preparación salga perfecta.</p>
+        </article>
+        <article class="card">
+          <h3>Ingredientes locales</h3>
+          <p>Sabores auténticos con insumos de la región.</p>
+        </article>
+        <article class="card">
+          <h3>Consejos de expertos</h3>
+          <p>Técnicas y trucos para elevar tus postres.</p>
+          <p></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+
+  

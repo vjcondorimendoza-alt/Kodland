@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postres Tradicionales</title>
+  <style>
+    :root {
+      --bg-dark: #0e0e10;
+      --text: #f7f7f7;
+      --accent: #f6c445;
+      --accent-dark: #d9a92f;
+      --muted: #bdbdbd;
+      --max: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      background: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0));
+      backdrop-filter: saturate(140%) blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .menu {
+      display: flex;
+      gap: 1rem;
+      font-weight: 500;
+    }
+
+    .menu a {
+      padding: .5rem .75rem;
+      border-radius: .5rem;
+      transition: background .2s ease;
+    }
+
+    .menu a:hover {
+      background: rgba(255,255,255,.08);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: grid;
+      place-items: center;
+      padding: 4rem 0 5rem;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10%;
+      background:
+        radial-gradient(1200px 500px at 50% 70%, rgba(255,255,255,.08), transparent 60%),
+        radial-gradient(800px 300px at 30% 30%, rgba(255,255,255,.06), transparent 60%),
+        radial-gradient(900px 400px at 70% 20%, rgba(255,255,255,.05), transparent 60%),
+        linear-gradient(180deg, #000 0%, #111 40%, #0b0b0b 100%);
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(600px 200px at 50% 60%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(500px 180px at 40% 50%, rgba(255,255,255,.08), transparent 60%);
+      opacity: .6;
+      z-index: -1;
+      mix-blend-mode: screen;
+    }
+
+    .hero__content {
+      text-align: center;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: .85rem;
+      margin-bottom: .5rem;
+    }
+
+    .title {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      margin: .25rem 0 .5rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #e9e9e9;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .9rem 1.25rem;
+      border-radius: .75rem;
+      background: var(--accent);
+      color: #1a1a1a;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(246,196,69,.25);
+      transition: transform .08s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-dark);
+      box-shadow: 0 12px 28px rgba(246,196,69,.35);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      padding: 2rem 1rem;
+      max-width: var(--max);
+      margin: auto;
+    }
+
+    .card {
+      background-color: #1a1a1a;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    .card-content h2 {
+      margin: 0 0 .5rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .card-content p {
+      margin: 0;
+      font-size: .95rem;
+      color: #ccc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #111;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .menu { gap: .5rem; font-size: .95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <section id="galeria" class="gallery">
+    <div class="card">
+      <img src="https://buenazo.cronosmedia.glr.pe/original/2022/10/31/63604441b68aeb7d2d75badf.jpg" alt="Mousse de lúcuma" />
+      <div class="card-content">
+        <h2>Mousse de lúcuma </h2>
+        <p>El mousse de lúcuma es un postre ligero y espumoso de origen peruano elaborado a base de la pulpa de lúcuma, una fruta andina con sabor similar al caramelo.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://buenazo.cronosmedia.glr.pe/original/2022/10/03/633b3ad0b5044076b5341601.jpg" alt="Leche asada" />
+      <div class="card-content">
+        <h2>Leche asada</h2>
+        <p>Dulce preparado con una mezcla de leche hervida, huevos, azúcar y canela, que se cuaja en el horno.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL_byfRsI-FLayNn9Q8s52AL2WyxzYeKqV5w&s" alt="Arroz Zambito" />
+      <div class="card-content">
+        <h2>Arroz Zambito</h2>
+        <p>Clásico postre cremoso con canela y leche condensada derivado del arroz con leche este manjar seduce paladares.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://cdn0.recetasgratis.net/es/posts/2/1/3/champu_de_guanabana_77312_paso_13_600.jpg" alt="Champús" />
+      <div class="card-content">
+        <h2>Champús</h2>
+        <p>Postre lleno de sabor parecido a la mazamorra esta bebida espesa de maíz, frutas y hierbas aromáticas te va a conquistar</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="galeria" class="gallery">
+    <div class="card">
+      <img src="https://buenazo.cronosmedia.glr.pe/original/2022/10/04/633cc159f865fd14f4724b55.jpg" alt="Frijol colado" />
+      <div class="card-content">
+        <h2>Frijol colado</h2>
+        <p>Postre dulce de frijoles negros molidos, leche, azúcar y canela este postre antiguo tiene un sabor único.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsmu5tYEhkRv6KiTAgC9ywCxCwOkHPGnzJ9g&s" alt="Queso helado" />
+      <div class="card-content">
+        <h2>Queso helado</h2>
+        <p>Postre originario de Arequipa que no te engañe su nombre pues no lleva queso, sino leche, coco y canela, con una textura granizada similar a un helado artesanal. </p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://img-global.cpcdn.com/recipes/73fea4290ef9612a/1200x630cq80/photo.jpg" alt="Flan de chirimoya" />
+      <div class="card-content">
+        <h2>Flan de chirimoya</h2>
+        <p>La chirimoya se origina a los Andes peruanos y las montañas de Ecuador. Es una fruta dulce, sabrosa y jugosa, fácil de comer; basta con partirla por la mitad y tomarla con ayuda de una cuchara </p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://d1uz88p17r663j.cloudfront.net/original/9206bc9f1ea10cf09ab0c001a20ed14b_Queque_de_Camu_Camuy_Fresa.jpg" alt="keke de fresas con camu camu" />
+      <div class="card-content">
+        <h2>Keke de fresas con camu camu</h2>
+        <p>Un postre clásico con un giro nuevo con esta fruta de la selva tropical del perú que encanta paladares con un exótico sabor</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="galeria" class="gallery">
+    <div class="card">
+      <img src="https://www.recetasnestle.com.pe/sites/default/files/srh_recipes/6458c5dfff3606c63d0212a0b6b7a738.jpg" alt="arroz con leche" />
+      <div class="card-content">
+        <h2>Arroz con leche</h2>
+        <p>El mousse de lúcuma es un postre ligero y espumoso de origen peruano elaborado a base de la pulpa de lúcuma, una fruta andina con sabor similar al caramelo.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://elcomercio.pe/resizer/v2/PEJVI6LNJNELVG4W2NQWIDKMWY.png?auth=d7f4ef433d3bbd2f81066face3f7f841d1cd6f5c43310f34be1adb1deac22656&width=1200&height=810&quality=75&smart=true" alt="turrón" />
+      <div class="card-content">
+        <h2>Turrón Doña Pepa</h2>
+        <p>Dulce preparado con una mezcla de leche hervida, huevos, azúcar y canela, que se cuaja en el horno.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://cdn0.recetasgratis.net/es/posts/2/6/2/suspiro_limeno_78262_paso_7_600.jpg" alt="suspiro limeño" />
+      <div class="card-content">
+        <h2>Suspiro Limeño</h2>
+        <p>Clásico postre cremoso con canela y leche condensada derivado del arroz con leche este manjar seduce paladares.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://cdn0.recetasgratis.net/es/posts/8/7/9/king_kong_dulce_76978_orig.jpg" alt="king kong" />
+      <div class="card-content">
+        <h2>King kong</h2>
+        <p>Postre lleno de sabor parecido a la mazamorra esta bebida espesa de maíz, frutas y hierbas aromáticas te va a conquistar</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="galeria" class="gallery">
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd92_tQD5LnOAtYaf_NlJ-zyNM_xb4M8IaGg&s" alt="alfajor de chicha morada" />
+      <div class="card-content">
+        <h2>Alfajores de chicha morada </h2>
+        <p>El mousse de lúcuma es un postre ligero y espumoso de origen peruano elaborado a base de la pulpa de lúcuma, una fruta andina con sabor similar al caramelo.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://www.lovferments.com/wp-content/uploads/2021/04/beb_chicha.jpg" alt="Leche asada" />
+      <div class="card-content">
+        <h2>Chicha morada</h2>
+        <p>Dulce preparado con una mezcla de leche hervida, huevos, azúcar y canela, que se cuaja en el horno.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://comidasperuanas.net/wp-content/uploads/2020/11/Maracuya-Sour.jpg" alt="Arroz Zambito" />
+      <div class="card-content">
+        <h2>Maracuyá</h2>
+        <p>Clásico postre cremoso con canela y leche condensada derivado del arroz con leche este manjar seduce paladares.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://www.comeperuano.pe/wp-content/uploads/2020/05/receta-chicha-de-jora.jpg" alt="Chicha de jora" />
+      <div class="card-content">
+        <h2>Chicha de jora</h2>
+        <p>Postre lleno de sabor parecido a la mazamorra esta bebida espesa de maíz, frutas y hierbas aromáticas te va a conquistar</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="galeria" class="gallery">
+    <div class="card">
+      <img src="https://cdn0.recetasgratis.net/es/posts/8/2/9/crocante_de_lucuma_76928_orig.jpg" alt="Crocante de lúcuma" />
+      <div class="card-content">
+        <h2>Crocante de lúcuma</h2>
+        <p>El crocante de lúcuma es un postre peruano que contrasta texturas cremosas y crujientes. Además, mezcla los sabores del chocolate, pecanas y caramelo que combinan a la perfección con la dulzura de la lúcuma.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://es.cravingsjournal.com/wp-content/uploads/2021/10/alfajores-lucuma-1.jpg" alt="alfajor de chocolate con lúcuma" />
+      <div class="card-content">
+        <h2>Alfajores con chocolate y manjar blanco de lúcuma</h2>
+        <p>Estos alfajores con chocolate y manjar blanco de lúcuma son una perdición con ese sabor tan delicioso y reciente encanta paladares.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://d1uz88p17r663j.cloudfront.net/original/033dfdf940616b087a6460dd70e4382e_PIEDECAMUCAMU4.jpg" alt="Arroz Zambito" />
+      <div class="card-content">
+        <h2>Pie de camu camu</h2>
+        <p>Clásico postre cremoso con canela y leche condensada derivado del arroz con leche este manjar seduce paladares.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://tofuu.getjusto.com/orioneat-prod/nBCucjEjsM2MDwYzv-Aguaymanto%2001.jpg  " alt="Pastel de aguaymanto" />
+      <div class="card-content">
+        <h2>Cheesecake de aguaymanto</h2>
+        <p>Postre lleno de sabor parecido a la mazamorra esta bebida espesa de maíz, frutas y hierbas aromáticas te va a conquistar</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>  
+    © 2025 Dulces Tradiciones | Lima, Perú
+  </footer

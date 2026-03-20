@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dulce Perú — Descubre y comparte recetas</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="#">
+        <span class="logo__text">Dulce Perú  </span>
+      </a>
+
+      <div class="searchbar">
+        <input
+          type="text"
+          class="searchbar__input"
+          placeholder="Busca por receta o ingredientes"
+          aria-label="Busca por receta o ingredientes"
+        />
+        <button class="searchbar__button" type="button">Buscar</button>
+      </div>
+
+      <nav class="actions">
+        <a class="action action--link" href="#">Iniciar sesión</a>
+        <a class="action action--primary" href="#">+ Crear una receta</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="menu">
+        <a class="menu__item is-active" href="#">Buscar</a>
+        <a class="menu__item" href="#">Desafíos</a>
+        <a class="menu__item" href="#">Región</a>
+        <a class="menu__item" href="#">Tu Colección</a>
+      </nav>
+
+      <div class="library-hint">
+        <h4 class="library-hint__title">Crea tu biblioteca de recetas</h4>
+        <p class="library-hint__text">
+          Regístrate o inicia sesión para guardar tus recetas favoritas y organizarlas.
+        </p>
+        <div class="library-hint__actions">
+          <a class="btn btn--outline" href="#">Registrarse</a>
+          <a class="btn btn--ghost" href="#">Iniciar sesión</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <section class="popular">
+        <div class="popular__header">
+          <h2 class="popular__title">Lo más buscado</h2>
+          
+        </div>
+
+        <div class="cards">
+          <!-- Card 1 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://lh6.googleusercontent.com/proxy/FkdJKi657T_b3nAVRuRvyUDEPp608gtbAC0cTDDH92ZpyL-v7Ta8ISD_qY8KtkUFtHWIpiZMOwXjHtd2Lp4fdsQyDyeClxvL3oThamig164qRflaTx4OBbPBPSQx2k3MjGbzpmY');" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title">Suspiro a la limeña</h3>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYzoDbI6SS63lw3xYsxzvaW-wPxJngka5xuw&s');"></div>
+            <div class="card__body">
+              <h3 class="card__title">King kong</h3>
+            </div>
+          </a>
+
+          <!-- Card 3 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://cuk-it.com/wp-content/uploads/2022/05/postre-tres-leches.webp');"></div>
+            <div class="card__body">
+              <h3 class="card__title">Torta 3 leches</h3>
+            </div>
+          </a>
+
+          <!-- Card 4 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://images.aws.nestle.recipes/original/e61f1a50cabdae9dc04ee8067d7987d1_torta_helada.png');"></div>
+            <div class="card__body">
+              <h3 class="card__title">Torta helada</h3>
+            </div>
+          </a>
+
+          <!-- Card 5 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRudgUlDLKyjTWYz08MkUtw9vPEaKp7BYBB8w&s');"></div>
+            <div class="card__body">
+              <h3 class="card__title">Turrón doña pepa</h3>
+            </div>
+          </a>
+
+          <!-- Card 6 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://comedera.com/wp-content/uploads/sites/9/2022/06/Mazamorra-morada-shutterstock_1530917543.jpg?w=500&h=500&crop=1');"></div>
+            <div class="card__body">
+              <h3 class="card__title">Mazamorra morada</h3>
+            </div>
+          </a>
+
+          <!-- Card 7 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://acomer.pe/wp-content/uploads/2017/07/picaronesthumb.jpg');"></div>
+            <div class="card__body">
+              <h3 class="card__title">Picarones</h3>
+            </div>
+          </a>
+
+          <!-- Card 8 -->
+          <a href="#" class="card">
+            <div class="card__image" style="background-image: url('https://freewalkingtoursperu.com/wp-content/uploads/2024/01/sabor-peruano-10-postres-tradicion_6.webp');"></div>
+            <div class="card__body">
+              <h3 class="card__title">Alfajores</h3>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__text">Dulce Perú — Comparte y descubre recetas caseras</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+  <style>
+    :root {
+  --bg: #000000;          /* Fondo negro */
+  --surface: #1a1a1a;     /* Superficie oscura */
+  --card: #1a1a1a;        /* Tarjetas oscuras */
+  --text: #ffffff;        /* Texto blanco */
+  --muted: #cccccc;       /* Texto gris claro */
+  --brand: #ffd700;       /* Amarillo dorado */
+  --brand-dark: #e6c200;  /* Amarillo más oscuro */
+  --border: #333333;      /* Bordes oscuros */
+  --focus: 0 0 0 3px rgba(255, 215, 0, 0.4);
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--brand);
+}
+.logo__icon { font-size: 22px; }
+.logo__text { letter-spacing: 0.2px; }
+
+.searchbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.searchbar__input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+}
+.searchbar__input::placeholder { color: #999999; }
+.searchbar__input:focus { outline: none; box-shadow: var(--focus); border-color: var(--brand); }
+
+.searchbar__button {
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #000000;
+  font-weight: 600;
+  cursor: pointer;
+}
+.searchbar__button:hover { background: var(--brand-dark); }
+
+/* Actions */
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.action--link { color: var(--brand); }
+.action--primary {
+  background: var(--brand);
+  color: #000000;
+}
+.action--primary:hover { background: var(--brand-dark); }
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+/* Sidebar */
+.sidebar { position: relative; }
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.menu__item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+.menu__item:hover { background: var(--brand); color: #000000; }
+.menu__item.is-active {
+  background: var(--brand);
+  color: #000000;
+}
+
+.library-hint {
+  margin-top: 16px;
+  padding: 16px;
+  background: #333300;
+  border: 1px solid #999900;
+  border-radius: var(--radius);
+  color: var(--text);
+}
+.library-hint__title { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+.library-hint__text { margin: 0 0 12px; color: var(--muted); }
+.library-hint__actions { display: flex; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.btn--outline {
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  background: transparent;
+}
+.btn--ghost {
+  color: var(--brand-dark);
+  background: transparent;
+}
+
+/* Main */
+.popular__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.popular__title { margin: 0; font-size: 22px; font-weight: 700; color: var(--brand); }
+.popular__updated { color: var(--muted); font-size: 14px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .08s ease, box-shadow .15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,255,255,0.1);
+}
+.card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+}
+.card__body { padding: 12px; }
+.card__title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  background: var(--bg);
+}
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  color: var(--muted);
+}
+.footer__text { margin: 0; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+  </style>
+</body>
+</html>
